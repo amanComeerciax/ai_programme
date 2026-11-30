@@ -1,0 +1,62 @@
+
+#include <stdio.h>
+
+int removeDuplicates(int arr[], int n) {
+
+  // i unique elements ki position track karega
+  int i = 0;
+
+  // j array ke elements check karega
+  for (int j = 1; j < n; j++) {
+
+    // Agar naya unique element mila
+    if (arr[i] != arr[j]) {
+
+      // Next unique position par jao
+      i++;
+
+      // Naya unique element store karo
+      arr[i] = arr[j];
+    }
+  }
+
+  // Total unique elements
+  return i + 1;
+}
+
+#include <stdio.h>
+int removeDuplicates(int arr[], int n) {
+  int i = 0;
+
+  for (int j = 1; j < n; j++) {
+    if (arr[i] != arr[j]) {
+      i++;
+
+      arr[i] = arr[j];
+    }
+  }
+  return i + 1;
+}
+
+// int main() {
+
+//   int arr[] = {1, 1, 2, 2, 3};
+//   int n = sizeof(arr) / sizeof(arr[0]);
+
+//   // Function call
+//   int k = removeDuplicates(arr, n);
+
+//   // Unique elements print karo
+//   printf("Unique elements: ");
+
+//   for (int i = 0; i < k; i++) {
+//     printf("%d ", arr[i]);
+//   }
+
+//   printf("\n");
+
+//   // Unique elements ki count
+//   printf("Count: %d\n", k);
+
+//   return 0;
+// }
